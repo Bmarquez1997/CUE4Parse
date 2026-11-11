@@ -170,7 +170,7 @@ public class MutableExporter : ExporterBase
         var matName = exportAll ? surfaceNameMap.GetValueOrDefault(subMeshId, subMeshId.ToString()) : materialSlotName;
 
         // if (!mesh.TryConvert(originalCustomizableObject, matName, out CSkeletalMesh convertedMesh, meshes) || convertedMesh.LODs.Count == 0)
-        if (!mesh.TryConvert(originalCustomizableObject, matName, out StaticMeshDto convertedMesh, meshes) || convertedMesh.LODs.Count == 0)
+        if (!mesh.TryConvert(originalCustomizableObject, matName, out StaticMeshDto convertedMesh, meshes, _options) || convertedMesh.LODs.Count == 0)
         {
             Log.Warning("Mesh '{ObjectName}.{Skeleton}.{Mat}' has no LODs", ObjectName, skeletonSoftObject.AssetPathName.PlainText, matName);
             return;

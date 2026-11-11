@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using CUE4Parse_Conversion.Dto;
+using CUE4Parse_Conversion.Options;
 using CUE4Parse.UE4.Assets.Exports.CustomizableObject;
 using CUE4Parse.UE4.Assets.Exports.CustomizableObject.Mutable.Mesh;
 using CUE4Parse.UE4.Assets.Exports.CustomizableObject.Mutable.Mesh.Buffers;
@@ -19,7 +20,8 @@ public static class MutableMeshConverter
         UCustomizableObject co,
         string materialSlotName,
         [MaybeNullWhen(false)] out StaticMeshDto convertedMesh,
-        List<FMesh>? additionalLods = null)
+        List<FMesh>? additionalLods = null,
+        ExportOptions? options = null)
     {
         convertedMesh = null;
 
@@ -61,11 +63,12 @@ public static class MutableMeshConverter
         var materials = new[] { new MeshMaterialDto(materialSlotName) };
         convertedMesh = new StaticMeshDto(co, materials, hasBounds ? bounds : new FBox());
 
+        var exportOptions = options ?? new ExportOptions();
         for (var i = 0; i < lodData.Count; i++)
         {
             var (indices, vertices, extraUvs, colors, numFaces) = lodData[i];
             var sections = new[] { new MeshSectionDto(0, 0, numFaces, true) };
-            convertedMesh.LODs.Add(MeshLodDto<MeshVertex>.FromMutable(convertedMesh, (uint)i, indices, vertices, sections, extraUvs, colors));
+            convertedMesh.LODs.Add(MeshLodDto<MeshVertex>.FromMutable(convertedMesh, exportOptions, (uint)i, indices, vertices, sections, extraUvs, colors));
         }
 
         convertedMesh.FinalizeLods();
