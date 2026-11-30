@@ -31,6 +31,7 @@ public enum EGame : uint
     GAME_UE4_6 = GameUtils.GameUe4Base + (6 << 16),
     GAME_UE4_7 = GameUtils.GameUe4Base + (7 << 16),
     GAME_UE4_8 = GameUtils.GameUe4Base + (8 << 16),
+        GAME_TheVanishingofEthanCarter = GAME_UE4_8 + 1,
     GAME_UE4_9 = GameUtils.GameUe4Base + (9 << 16),
     GAME_UE4_10 = GameUtils.GameUe4Base + (10 << 16),
         GAME_SeaOfThieves = GAME_UE4_10 + 1,
@@ -293,6 +294,7 @@ public enum EGame : uint
     GAME_UE5_8 = GameUtils.GameUe5Base + (8 << 16),
         GAME_ConanExilesEnhanced = GAME_UE5_8 + 1,
         GAME_ARKSurvivalAscended = GAME_UE5_8 + 2,
+        GAME_MisaOnline = GAME_UE5_8 + 3,
     GAME_UE5_9 = GameUtils.GameUe5Base + (9 << 16),
 
     GAME_UE5_LATEST = GAME_UE5_9,

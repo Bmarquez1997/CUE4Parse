@@ -29,9 +29,9 @@ public class UMaterialInterface : UUnrealMaterial
     {
         if(Ar.Game == GAME_WorldofJadeDynasty) Ar.Position += 24;
         base.Deserialize(Ar, validPos);
-        bUseMobileSpecular = GetOrDefault<bool>(nameof(bUseMobileSpecular));
-        MobileSpecularPower = GetOrDefault<float>(nameof(MobileSpecularPower));
-        MobileSpecularMask = GetOrDefault<EMobileSpecularMask>(nameof(MobileSpecularMask));
+        bUseMobileSpecular = GetOrDefault(nameof(bUseMobileSpecular), bUseMobileSpecular);
+        MobileSpecularPower = GetOrDefault(nameof(MobileSpecularPower), MobileSpecularPower);
+        MobileSpecularMask = GetOrDefault(nameof(MobileSpecularMask), MobileSpecularMask);
         FlattenedTexture = GetOrDefault<FPackageIndex?>(nameof(FlattenedTexture));
         MobileBaseTexture = GetOrDefault<FPackageIndex?>(nameof(MobileBaseTexture));
         MobileNormalTexture = GetOrDefault<FPackageIndex?>(nameof(MobileNormalTexture));
@@ -70,7 +70,11 @@ public class UMaterialInterface : UUnrealMaterial
         if (FlattenedTexture != null) parameters.Diffuse = FlattenedTexture;
         if (MobileBaseTexture != null) parameters.Diffuse = MobileBaseTexture;
         if (MobileNormalTexture != null) parameters.Normal = MobileNormalTexture;
-        if (MobileMaskTexture != null) parameters.Opacity = MobileMaskTexture;
+        if (MobileMaskTexture != null)
+        {
+            parameters.Opacity = MobileMaskTexture;
+            parameters.OpacityFromAlpha = false;
+        }
         parameters.UseMobileSpecular = bUseMobileSpecular;
         parameters.MobileSpecularPower = MobileSpecularPower;
         parameters.MobileSpecularMask = MobileSpecularMask;

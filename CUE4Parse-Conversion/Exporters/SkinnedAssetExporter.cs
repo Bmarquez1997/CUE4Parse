@@ -18,15 +18,15 @@ public sealed class SkinnedAssetExporter(USkinnedAsset originalMesh) : MeshExpor
             throw new Exception("Skeletal mesh has no LODs");
         }
 
-        if (dto.AssetUserData != null)
+        if (dto.AssetUserData is { Length: > 0 } aud)
         {
-            foreach (var userData in dto.AssetUserData)
+            foreach (var data in aud)
             {
-                if (userData.TryLoad<UDNAAsset>(out var dnaAsset))
+                if (data?.TryLoad<UDNAAsset>(out var dna) == true)
                 {
-                    Session.Add(new DnaExporter(dnaAsset));
+                    Session.Add(new DnaExporter(dna));
                 }
-                else if (userData.TryLoad<UDNAAssetUserData>(out var dnaUserData) && dnaUserData.DNAAsset != null)
+                else if (data?.TryLoad<UDNAAssetUserData>(out var dnaUserData) == true && dnaUserData.DNAAsset != null)
                 {
                     Session.Add(new DnaExporter(dnaUserData.DNAAsset));
                 }
